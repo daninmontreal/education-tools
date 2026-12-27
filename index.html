@@ -31,7 +31,7 @@
   <div class="panel" id="panelFrench" style="display:none">
     <div class="card" id="tree"></div>
   </div>
-  <div id="learn-footer" style="text-align:center;color:rgba(230,244,255,.4);font-size:12px;margin-top:22px">v2026.12.27-edu3</div>
+  <div id="learn-footer" style="text-align:center;color:rgba(230,244,255,.4);font-size:12px;margin-top:22px">v2026.12.27-edu4</div>
 </main>
 <script>
 /* 学习专题：目录树直接读 GitHub 仓库 study/ 文件夹（公开仓库 API），
@@ -52,7 +52,9 @@ var I18N = {
     files: 'files', lastOpened: 'Last opened', mathLinks: '🔢 Math exercises (tap to write)', formulas: '📐 Math formulas (searchable)', pythagoras: '🎬 Math animations (Gr 2 – Sec 5 · draggable)', physicsFormulas: '⚛️ Physics formulas (searchable)',
     kangaroo: '🦘 Math Kangaroo', aqjm: '🏆 AQJM past questionnaires', docm: '🏅 DOCM/COMC past papers', physicsLinks: '🔭 Physics competitions (tap to write)',  cap: '⚛️ CAP High School/Cégep Prize Exam', sin: '🍎 Sir Isaac Newton (Waterloo) practice', tabMath:'🔢 Math',tabPhysics:'⚛️ Physics',tabFrench:'🇫🇷 French',grpLearn:'Learn · animations & formulas',grpPractice:'Practice · competitions (tap to write)',physicsAnim:'⚛️ Physics animations (Sec 4–5)',grades: 'Grades', answers: 'Answers', questions: 'Questions', site: 'site' }
 };
-var LANG = localStorage.getItem('mtlToolsLang') === 'en' ? 'en' : 'zh';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}} /* iPad Safari 隐私模式 setItem 抛 QuotaExceededError，不能让它中断点击处理 */
+var LANG = lsGet('mtlToolsLang') === 'en' ? 'en' : 'zh';
 var TREE = null; // null=加载中, 'fail', 或节点对象
 var OPEN = {};   // 文件夹展开状态 path->true
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
@@ -160,20 +162,26 @@ function renderNode(node, depth) {
   });
   return html;
 }
-var TAB = localStorage.getItem('learnTab') || 'math';
+var TAB = lsGet('learnTab') || 'math';
+if(['math','physics','french'].indexOf(TAB)<0)TAB='math';
 function renderTabs() {
   var d = I18N[LANG];
   var tabs = [['math', d.tabMath], ['physics', d.tabPhysics], ['french', d.tabFrench]];
   document.getElementById('tabs').innerHTML = tabs.map(function (t) {
-    return '<div class="tab' + (t[0] === TAB ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</div>';
+    return '<button type="button" class="tab' + (t[0] === TAB ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
   }).join('');
-  document.querySelectorAll('#tabs .tab').forEach(function (el) {
-    el.onclick = function () { TAB = el.getAttribute('data-tab'); localStorage.setItem('learnTab', TAB); renderTabs(); };
-  });
   document.getElementById('panelMath').style.display = TAB === 'math' ? '' : 'none';
   document.getElementById('panelPhysics').style.display = TAB === 'physics' ? '' : 'none';
   document.getElementById('panelFrench').style.display = TAB === 'french' ? '' : 'none';
 }
+document.getElementById('tabs').addEventListener('click', function (e) {
+  var el = e.target;
+  while (el && !(el.getAttribute && el.getAttribute('data-tab'))) el = el.parentElement;
+  if (!el) return;
+  TAB = el.getAttribute('data-tab');
+  renderTabs();            /* 先切换界面 */
+  lsSet('learnTab', TAB);  /* 存储失败不影响切换 */
+});
 function render() {
   var d = I18N[LANG];
   document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
@@ -373,8 +381,8 @@ function loadMath(key) {
       .catch(function () { AQJM = { aqjm: [], base: '' }; renderMath(); });
   }
 }
-document.getElementById('langZh').onclick = function () { LANG = 'zh'; localStorage.setItem('mtlToolsLang', 'zh'); render(); };
-document.getElementById('langEn').onclick = function () { LANG = 'en'; localStorage.setItem('mtlToolsLang', 'en'); render(); };
+document.getElementById('langZh').onclick = function () { LANG = 'zh'; lsSet('mtlToolsLang', 'zh'); render(); };
+document.getElementById('langEn').onclick = function () { LANG = 'en'; lsSet('mtlToolsLang', 'en'); render(); };
 render();
 (function load() {
   var cacheKey = 'learnTreeCacheV1';
