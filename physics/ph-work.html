@@ -18,7 +18,7 @@ button.alt{background:#334155}.hint{color:#9fb8b8;font-size:14px;line-height:1.6
 .quiz{font-size:17px;line-height:1.6}.quiz input{width:90px;font-size:17px;padding:8px;border-radius:8px;border:1px solid #2dd4bf;background:rgba(0,0,0,.3);color:#fff}
 #quizMsg{font-weight:700;margin-left:8px}footer{text-align:center;color:#5b7373;font-size:12px;padding:8px}
 .row{display:flex;align-items:center;gap:10px;color:#e8f4f4;text-decoration:none;font-size:17px;padding:6px 2px}
-.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu8"></script></head><body><main>
+.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu9"></script></head><body><main>
 <div class="topbar"><a class="back" href="../" id="back">‹ 返回</a>
 <div class="ptitle" id="title"></div>
 <div class="lang"><span id="langZh">中文</span><span id="langEn">EN</span></div></div>
@@ -51,7 +51,7 @@ var t=+document.getElementById('st').value;document.getElementById('vt').textCon
 var Wk=f*d,P=Wk/t;
 ctx.fillStyle='#334155';ctx.fillRect(40,330,W-80,12);
 ctx.fillStyle='#0f766e';ctx.fillRect(80,250,110,80);
-ctx.fillStyle='#e8f4f4';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('箱子',135,298);
+ctx.fillStyle='#e8f4f4';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText(lang==='en'?'box':'箱子',135,298);
 ctx.strokeStyle='#fbbf24';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(190,290);ctx.lineTo(190+f*0.9,290);ctx.stroke();
 ctx.fillStyle='#fbbf24';ctx.fillText('F='+f+' N',190+f*0.45,268);
 ctx.strokeStyle='#5eead4';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(80,365);ctx.lineTo(80+d*22,365);ctx.stroke();ctx.setLineDash([]);
@@ -69,4 +69,4 @@ document.getElementById('langZh').onclick=function(){lang='zh';localStorage.setI
 document.getElementById('langEn').onclick=function(){lang='en';localStorage.setItem('mtlToolsLang',lang);applyLang()};
 window.addEventListener('resize',draw);
 applyLang();
-</script><script src="../quiz-new.js?v=edu8"></script><script src="../edu-board.js?v=edu7"></script></body></html>
+</script><script src="../quiz-new.js?v=edu9"></script><script src="../edu-board.js?v=edu9"></script></body></html>
