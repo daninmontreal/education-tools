@@ -3,7 +3,9 @@
 var L={zh:{eraser:'🧽 橡皮',undo:'↩️ 撤销',clear:'🗑 清空',close:'✕ 关闭',board:'白板'},
 en:{eraser:'🧽 Eraser',undo:'↩️ Undo',clear:'🗑 Clear',close:'✕ Close',board:'Whiteboard'},
 fr:{eraser:'🧽 Efface',undo:'↩️ Annuler',clear:'🗑 Effacer tout',close:'✕ Fermer',board:'Tableau blanc'}};
-function lang(){try{if(localStorage.getItem('eduLang')==='fr')return 'fr';
+function lang(){try{var f=document.getElementById('langFr'),e=document.getElementById('langEn');
+if(f&&f.className.indexOf('on')>=0)return 'fr';if(e&&e.className.indexOf('on')>=0)return 'en';
+if(localStorage.getItem('eduLang')==='fr')return 'fr';
 var l=localStorage.getItem('mtlToolsLang');return l==='en'?'en':'zh';}catch(e){return 'zh';}}
 var labelBtns={};
 function applyLabels(){var t=L[lang()];for(var k in labelBtns)labelBtns[k].textContent=t[k];
