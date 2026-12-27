@@ -301,7 +301,7 @@
   #pagePad .padGrid button.go { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 800; }
   #cropSheetsPop { min-width: 150px; }
 </style>
-</head>
+<script src="edu-fr.js?v=edu9"></script></head>
 <body>
 <main>
   <div class="topbar">
@@ -801,6 +801,7 @@ function applyLang() {
   $('prevBtn').title = d.prevPage; $('nextBtn').title = d.nextPage; $('pageInput').title = d.pageNum;
   if (typeof updateNextDocBtn === 'function') updateNextDocBtn();
   $('emptyText').textContent = d.empty; $('pickBtn').textContent = d.pick;
+  ['debugBtn','cropDebugBtn'].forEach(function(id){var b=$(id);if(b){var ml=b.querySelector('.ml');if(ml)ml.textContent=LANG==='zh'?'调试日志 Debug':'Debug log';}});
   $('langZh').className = LANG === 'zh' ? 'on' : '';
   $('langEn').className = LANG === 'en' ? 'on' : '';
 }
