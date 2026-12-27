@@ -18,7 +18,7 @@ button.alt{background:#334155}.hint{color:#9fb8b8;font-size:14px;line-height:1.6
 .quiz{font-size:17px;line-height:1.6}.quiz input{width:90px;font-size:17px;padding:8px;border-radius:8px;border:1px solid #2dd4bf;background:rgba(0,0,0,.3);color:#fff}
 #quizMsg{font-weight:700;margin-left:8px}footer{text-align:center;color:#5b7373;font-size:12px;padding:8px}
 .row{display:flex;align-items:center;gap:10px;color:#e8f4f4;text-decoration:none;font-size:17px;padding:6px 2px}
-.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu8"></script></head><body><main>
+.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu9"></script></head><body><main>
 <div class="topbar"><a class="back" href="../" id="back">‹ 返回</a>
 <div class="ptitle" id="title"></div>
 <div class="lang"><span id="langZh">中文</span><span id="langEn">EN</span></div></div>
@@ -55,7 +55,7 @@ ctx.beginPath();var d=x2>x1?1:-1;ctx.moveTo(x2,y);ctx.lineTo(x2-16*d,y-9);ctx.li
 ctx.font='bold 18px sans-serif';ctx.fillText(lab,(x1+x2)/2,y-18);}
 arrow(W*0.42+45,W*0.62-4,215,'#fbbf24','你推墙 '+f+' N');
 arrow(W*0.62-4,W*0.42+45,290,'#f472b6','墙推你 '+f+' N');
-eq.textContent='墙推你的加速度 = '+f+'÷'+m+' = '+fmt(a)+' m/s²（冰面上就会后退）';
+eq.textContent=lang==='en'?('wall pushes you with a = '+f+'÷'+m+' = '+fmt(a)+' m/s² (on ice you would slide back)'):('墙推你的加速度 = '+f+'÷'+m+' = '+fmt(a)+' m/s²（冰面上就会后退）');
 }
 function applyLang(){var tt=T[lang];back.textContent=tt.back;title.textContent=tt.title;hint.textContent=tt.hint;
 document.getElementById('lf').textContent=tt.lf;document.getElementById('lm').textContent=tt.lm;
@@ -68,4 +68,4 @@ document.getElementById('langZh').onclick=function(){lang='zh';localStorage.setI
 document.getElementById('langEn').onclick=function(){lang='en';localStorage.setItem('mtlToolsLang',lang);applyLang()};
 window.addEventListener('resize',draw);
 applyLang();
-</script><script src="../quiz-new.js?v=edu8"></script><script src="../edu-board.js?v=edu7"></script></body></html>
+</script><script src="../quiz-new.js?v=edu9"></script><script src="../edu-board.js?v=edu9"></script></body></html>
