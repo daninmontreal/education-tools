@@ -18,7 +18,7 @@ button.alt{background:#334155}.hint{color:#9fb8b8;font-size:14px;line-height:1.6
 .quiz{font-size:17px;line-height:1.6}.quiz input{width:90px;font-size:17px;padding:8px;border-radius:8px;border:1px solid #2dd4bf;background:rgba(0,0,0,.3);color:#fff}
 #quizMsg{font-weight:700;margin-left:8px}footer{text-align:center;color:#5b7373;font-size:12px;padding:8px}
 .row{display:flex;align-items:center;gap:10px;color:#e8f4f4;text-decoration:none;font-size:17px;padding:6px 2px}
-.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu8"></script></head><body><main>
+.arrow{color:#5eead4}</style><script src="../edu-fr.js?v=edu9"></script></head><body><main>
 <div class="topbar"><a class="back" href="../" id="back">‹ 返回</a>
 <div class="ptitle" id="title"></div>
 <div class="lang"><span id="langZh">中文</span><span id="langEn">EN</span></div></div>
@@ -55,7 +55,7 @@ ball(W*0.28,20+m1*3,'#fbbf24',m1);ball(W*0.62,20+m2*3,'#38bdf8',m2);
 ctx.strokeStyle='#fbbf24';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*0.28+30,300);ctx.lineTo(W*0.28+30+v1*12,300);ctx.stroke();
 ctx.fillStyle='#e8f4f4';ctx.font='bold 19px sans-serif';ctx.textAlign='center';
 ctx.fillText('p = '+m1+'×'+v1+' = '+fmt(p),W/2,120);
-ctx.fillText('粘在一起 v′ = '+fmt(p)+' ÷ '+(m1+m2)+' = '+fmt(v2)+' m/s',W/2,160);
+ctx.fillText((lang==='en'?'stick together v′ = ':'粘在一起 v′ = ')+fmt(p)+' ÷ '+(m1+m2)+' = '+fmt(v2)+' m/s',W/2,160);
 eq.textContent='p = '+fmt(p)+' kg·m/s · v′ = '+fmt(v2)+' m/s';
 }
 function applyLang(){var tt=T[lang];back.textContent=tt.back;title.textContent=tt.title;hint.textContent=tt.hint;
@@ -69,4 +69,4 @@ document.getElementById('langZh').onclick=function(){lang='zh';localStorage.setI
 document.getElementById('langEn').onclick=function(){lang='en';localStorage.setItem('mtlToolsLang',lang);applyLang()};
 window.addEventListener('resize',draw);
 applyLang();
-</script><script src="../quiz-new.js?v=edu8"></script><script src="../edu-board.js?v=edu7"></script></body></html>
+</script><script src="../quiz-new.js?v=edu9"></script><script src="../edu-board.js?v=edu9"></script></body></html>
