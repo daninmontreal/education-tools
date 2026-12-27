@@ -38,3 +38,12 @@
   .panel{background:var(--card-bg);border:1px solid rgba(var(--accent-rgb),.35);border-top:none;border-radius:0 0 18px 18px;padding:6px 12px 16px}
   .panel .card{box-shadow:none}
   .grp{font-size:13px;color:rgba(230,244,255,.55);margin:14px 6px 8px}
+
+/* 目录页（math-anim / physics-anim） */
+.catalog main{max-width:860px}
+.catalog .topbar{gap:12px;margin-bottom:8px}
+.catalog .ptitle{flex:1}
+.catalog .lang{border:0}
+.catalog .lang span{padding:4px 8px;border-radius:8px}
+.catalog .card{padding:14px;margin-bottom:12px}
+.catalog h2{color:#fff}
