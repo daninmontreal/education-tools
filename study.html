@@ -2101,6 +2101,14 @@ function endCropSelect(reopen) {
   else cropReturn = null;
 }
 $('cropSelCancel').onclick = function () { endCropSelect(true); };
+/* Annuler 按钮在 #cropSel 内，容器 touchstart 的 preventDefault 会吞掉 click（2026-12-29 iPad 实报）：
+   在按钮上直接接管 touch/pointer，阻止冒泡到容器 */
+['touchstart','touchend','pointerdown','pointerup'].forEach(function (ev) {
+  $('cropSelCancel').addEventListener(ev, function (e) {
+    e.preventDefault(); e.stopPropagation();
+    if (ev === 'touchend' || ev === 'pointerup') endCropSelect(true);
+  }, { passive: false });
+});
 function cropPageAt(x, y) { // 点落在哪页；不在页上取垂直最近的页
   var best = null, bestD = Infinity;
   pages.forEach(function (pg) {
@@ -2813,7 +2821,7 @@ if (qs.get('board') === '1') { // 纯白板：全屏无限画布，笔迹存 sta
 </style>
 <script>
 (function(){
-  var PAGE='study.html', VERSION='2026.12.23-1145-blackpen', MAX=1500, KEY='mtlDebugLog:'+PAGE;
+  var PAGE='study.html', VERSION='2026.12.29-annuler-fix', MAX=1500, KEY='mtlDebugLog:'+PAGE;
   var t0=Date.now(), buf=[], saveTimer=0;
   function lang(){try{return localStorage.getItem('mtlToolsLang')||'zh'}catch(e){return 'zh'}}
   function stamp(){var d=new Date(),p=function(n){return (n<10?'0':'')+n};
